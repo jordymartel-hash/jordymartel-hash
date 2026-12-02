@@ -117,7 +117,12 @@ def fetch_projects():
     """Repo details for the project cards listed in profile.config.json."""
     out = []
     for p in CFG.get("projects", []):
-        r = request(f"https://api.github.com/repos/{USER}/{p['repo']}")
+        try:
+            r = request(f"https://api.github.com/repos/{USER}/{p['repo']}")
+        except Exception as e:  # repo privado, renombrado o borrado: usar datos del config
+            print(f"warning: no se pudo leer {p['repo']} ({e}); uso profile.config.json")
+            r = {"name": p["repo"], "description": None, "language": p.get("language"),
+                 "stargazers_count": 0, "forks_count": 0}
         out.append({
             "name": r["name"], "description": r["description"] or p.get("description", ""),
             "language": r["language"], "stars": r["stargazers_count"], "forks": r["forks_count"],
