@@ -21,7 +21,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN")
 MONO = "ui-monospace,'JetBrains Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 C = {
     "win": "#070b14", "line": "#1a2742", "dim": "#5d6b85", "label": "#8a9bb8",
-    "text": "#e6f1ff", "cyan": "#00f0ff", "magenta": "#ff2a6d", "yellow": "#fcee0a",
+    "text": "#e6f1ff", "cyan": "#00f0ff", "magenta": "#ff2a6d", "yellow": "#fcee0a", "green": "#39ff88",
 }
 FALLBACK_COLORS = ["#00f0ff", "#ff2a6d", "#fcee0a", "#39ff88", "#b967ff", "#ff8a00", "#5d6b85", "#e6f1ff"]
 
@@ -113,22 +113,31 @@ def fetch_rest():
     }
 
 
-def fetch_projects():
-    """Repo details for the project cards listed in profile.config.json."""
-    out = []
-    for p in CFG.get("projects", []):
-        try:
-            r = request(f"https://api.github.com/repos/{USER}/{p['repo']}")
-        except Exception as e:  # repo privado, renombrado o borrado: usar datos del config
-            print(f"warning: no se pudo leer {p['repo']} ({e}); uso profile.config.json")
-            r = {"name": p["repo"], "description": None, "language": p.get("language"),
-                 "stargazers_count": 0, "forks_count": 0}
-        out.append({
-            "name": r["name"], "description": r["description"] or p.get("description", ""),
-            "language": r["language"], "stars": r["stargazers_count"], "forks": r["forks_count"],
-            "tag": p.get("tag", ""),
-        })
-    return out
+def project_groups():
+    """Grupos de proyectos de profile.config.json, con datos vivos de la API solo para repos públicos.
+
+    status: "live" (en producción), "public" o "private". Los privados no se consultan a la API
+    (el GITHUB_TOKEN del workflow no puede verlos) y en el README salen sin link.
+    """
+    groups = []
+    for g in CFG.get("project_groups", []):
+        items = []
+        for p in g["projects"]:
+            item = {"repo": p["repo"], "name": p.get("title", p["repo"]), "description": p.get("description", ""),
+                    "language": p.get("language"), "stars": 0, "forks": 0, "tag": p.get("tag", ""),
+                    "status": p.get("status", "private")}
+            if item["status"] == "public":
+                try:
+                    r = request(f"https://api.github.com/repos/{USER}/{p['repo']}")
+                    item.update(language=item["language"] or r["language"], stars=r["stargazers_count"],
+                                forks=r["forks_count"], description=item["description"] or r["description"] or "",
+                                public=not r.get("private", False))
+                except Exception as e:  # renombrado, borrado o ya no es público
+                    print(f"warning: no se pudo leer {p['repo']} ({e}); uso profile.config.json")
+            item["public"] = item.get("public", item["status"] == "public")
+            items.append(item)
+        groups.append({**{k: v for k, v in g.items() if k != "projects"}, "projects": items})
+    return groups
 
 
 def wrap(text, width):
@@ -147,11 +156,11 @@ def wrap(text, width):
     return lines
 
 
-LANG_COLORS = {"Python": "#3572A5", "Kotlin": "#A97BFF", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
+LANG_COLORS = {"Dart": "#00B4AB", "C#": "#178600", "PLpgSQL": "#336790", "Python": "#3572A5", "Kotlin": "#A97BFF", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
                "HTML": "#e34c26", "CSS": "#663399", "Java": "#b07219", "C++": "#f34b7d", "Shell": "#89e051"}
 
 
-def build_card(p, index):
+def build_card(p, label):
     W, H = 480, 140
     desc = "".join(f'<text x="22" y="{70 + i * 17}" class="d">{escape(line)}</text>'
                    for i, line in enumerate(wrap(p["description"] or "Sin descripción todavía.", 58)))
@@ -162,7 +171,10 @@ def build_card(p, index):
                 f'<text x="{x + 16}" y="{H - 22}" class="f">{escape(p["language"])}</text>')
         x += 30 + len(p["language"]) * 7.5
     meta = (f'<text x="{x}" y="{H - 22}" class="f">★ {p["stars"]}</text>'
-            f'<text x="{x + 52}" y="{H - 22}" class="f">⑂ {p["forks"]}</text>')
+            f'<text x="{x + 52}" y="{H - 22}" class="f">⑂ {p["forks"]}</text>') if p["public"] else ""
+    pill_txt, pill_col = {"live": ("● LIVE", C["green"]), "public": ("PUBLIC", C["cyan"])}.get(
+        p["status"], ("PRIVATE", C["label"]))
+    pw = 14 + len(pill_txt) * 6.2
     tag = (f'<text x="{W - 22}" y="{H - 22}" class="t" text-anchor="end">{escape(p["tag"])}</text>' if p["tag"] else "")
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p["name"])}">
 <defs><style>
@@ -172,7 +184,7 @@ def build_card(p, index):
   .d{{font-size:11.5px;fill:{C["label"]}}}
   .f{{font-size:11px;fill:{C["label"]}}}
   .t{{font-size:10px;font-weight:700;fill:{C["yellow"]};letter-spacing:1px}}
-  .pill{{font-size:9.5px;fill:{C["dim"]}}}
+  .pill{{font-size:9.5px;font-weight:700;letter-spacing:.5px;fill:{C["dim"]}}}
   .scan{{animation:scan 5s linear infinite}}
   @keyframes scan{{from{{transform:translateX(-80px)}}to{{transform:translateX({W + 80}px)}}}}
 </style>
@@ -182,14 +194,14 @@ def build_card(p, index):
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{C["win"]}" stroke="{C["line"]}"/>
 <g clip-path="url(#cc)"><rect class="scan" x="0" y="0" width="80" height="2" fill="url(#sg)"/></g>
 <path d="M1 18V1H18M{W - 18} 1H{W - 1}V18M1 {H - 18}V{H - 1}H18M{W - 18} {H - 1}H{W - 1}V{H - 18}" fill="none" stroke="{C["cyan"]}" stroke-opacity=".6" stroke-width="1.5"/>
-<text x="22" y="26" class="idx">PROJECT_{index:02d}</text>
+<text x="22" y="26" class="idx">{escape(label)}</text>
 <text x="22" y="46" class="n">{escape(p["name"])}</text>
-<rect x="{W - 72}" y="14" width="52" height="18" rx="9" fill="none" stroke="{C["line"]}"/>
-<text x="{W - 46}" y="27" class="pill" text-anchor="middle">Public</text>
+<rect x="{W - 20 - pw:.0f}" y="14" width="{pw:.0f}" height="18" rx="9" fill="none" stroke="{pill_col}" stroke-opacity=".55"/>
+<text x="{W - 20 - pw / 2:.0f}" y="27" class="pill" fill="{pill_col}" style="fill:{pill_col}" text-anchor="middle">{pill_txt}</text>
 {desc}{lang}{meta}{tag}
 </svg>
 '''
-    (ROOT / "assets" / f"project-{p['name']}.svg").write_text(svg, encoding="utf-8")
+    (ROOT / "assets" / f"project-{p['repo']}.svg").write_text(svg, encoding="utf-8")
 
 
 def human_bytes(n):
@@ -280,6 +292,31 @@ def build(s):
     (ROOT / "assets" / "stats.svg").write_text(svg, encoding="utf-8")
 
 
+README_START, README_END = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
+
+
+def write_readme_projects(groups):
+    """Reescribe en README.md el bloque entre los marcadores PROJECTS con los grupos del config."""
+    out = []
+    for g in groups:
+        out.append(f"#### {g['title']}\n")
+        if g.get("subtitle"):
+            out.append(f"<sub>{g['subtitle']}</sub>\n")
+        cells = []
+        for p in g["projects"]:
+            img = f'<img src="./assets/project-{p["repo"]}.svg" width="49%" alt="{p["name"]}"/>'
+            cells.append(f'<a href="https://github.com/{USER}/{p["repo"]}">{img}</a>' if p["public"] else img)
+        for i in range(0, len(cells), 2):
+            out.append("\n".join(cells[i:i + 2]) + "\n")
+        out.append("")
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    if README_START in text and README_END in text:
+        head, rest = text.split(README_START, 1)
+        _, tail = rest.split(README_END, 1)
+        readme.write_text(f"{head}{README_START}\n\n" + "\n".join(out) + f"\n{README_END}{tail}", encoding="utf-8")
+
+
 if __name__ == "__main__":
     import build_snake
 
@@ -287,6 +324,14 @@ if __name__ == "__main__":
     build(data)
     if data["weeks"]:
         build_snake.build(data["weeks"], data["contribs"])
-    for i, p in enumerate(fetch_projects(), 1):
-        build_card(p, i)
+    groups = project_groups()
+    keep = set()
+    for g in groups:
+        for i, p in enumerate(g["projects"], 1):
+            build_card(p, f"{g['code']}_{i:02d}")
+            keep.add(f"project-{p['repo']}.svg")
+    for old in (ROOT / "assets").glob("project-*.svg"):
+        if old.name not in keep:
+            old.unlink()
+    write_readme_projects(groups)
     print(json.dumps({k: v for k, v in data.items() if k not in ("langs", "colors", "weeks")}))

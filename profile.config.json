@@ -3,21 +3,62 @@
   "window_title": "profile.sh — live",
   "node": "UTC-5 · LIMA NODE",
   "info": [
-    ["Subject", "Jordy Martel"],
-    ["Role", "Software Dev · AI Automation"],
-    ["Origin", "Lima · Perú"],
-    ["Education", "Ing. Informática · UP Cayetano Heredia"],
-    ["Status", "Building + Automating + Shipping"],
-    ["Mission", "Tech al servicio de la sociedad"],
-    ["ToolChain", "VS Code · Git · Claude · Terminal"],
-    ["Core.Lang", "Python · Kotlin · TypeScript"],
-    ["Core.AI", "LLMs · Agents · Automation"],
-    ["Core.Frontend", "React · HTML · CSS"],
-    ["Core.Backend", "Python · Node.js · Docker"],
-    ["Grid.Mail", "tu-correo@ejemplo.com"],
-    ["Grid.LinkedIn", "/in/tu-usuario"],
-    ["Grid.GitHub", "jordymartel-hash"],
-    ["Grid.X", "@tu-usuario"]
+    [
+      "Subject",
+      "Jordy Martel"
+    ],
+    [
+      "Role",
+      "Software Dev · AI Automation"
+    ],
+    [
+      "Origin",
+      "Lima · Perú"
+    ],
+    [
+      "Education",
+      "Ing. Informática · UP Cayetano Heredia"
+    ],
+    [
+      "Status",
+      "Building + Automating + Shipping"
+    ],
+    [
+      "Mission",
+      "Tech al servicio de la sociedad"
+    ],
+    [
+      "ToolChain",
+      "VS Code · Git · Claude · Terminal"
+    ],
+    [
+      "Core.Lang",
+      "Python · Kotlin · TypeScript"
+    ],
+    [
+      "Core.AI",
+      "LLMs · Agents · Automation"
+    ],
+    [
+      "Core.Frontend",
+      "React · HTML · CSS"
+    ],
+    [
+      "Core.Backend",
+      "Python · Node.js · Docker"
+    ],
+    [
+      "Grid.GitHub",
+      "jordymartel-hash"
+    ],
+    [
+      "Grid.Builds",
+      "12 proyectos · 1 en producción"
+    ],
+    [
+      "Grid.Stack",
+      "Supabase · Flutter · Python"
+    ]
   ],
   "morph": {
     "particles": 4000,
@@ -30,48 +71,178 @@
       "title": "SKILL RADAR",
       "subtitle": "stack / nivel",
       "axes": [
-        ["AI / LLMs", 86],
-        ["Automation", 90],
-        ["Backend", 78],
-        ["Frontend", 70],
-        ["Data", 72],
-        ["DevOps", 64],
-        ["Security", 62]
+        [
+          "AI / LLMs",
+          86
+        ],
+        [
+          "Automation",
+          90
+        ],
+        [
+          "Backend",
+          78
+        ],
+        [
+          "Frontend",
+          70
+        ],
+        [
+          "Data",
+          72
+        ],
+        [
+          "DevOps",
+          64
+        ],
+        [
+          "Security",
+          62
+        ]
       ]
     },
     {
       "title": "LANGUAGE SIGNAL",
       "subtitle": "uso / commits",
       "axes": [
-        ["Python", 90],
-        ["Kotlin", 82],
-        ["TypeScript", 78],
-        ["JavaScript", 70],
-        ["Docker", 62],
-        ["HTML/CSS", 66]
+        [
+          "Python",
+          90
+        ],
+        [
+          "Kotlin",
+          82
+        ],
+        [
+          "TypeScript",
+          78
+        ],
+        [
+          "JavaScript",
+          70
+        ],
+        [
+          "Docker",
+          62
+        ],
+        [
+          "HTML/CSS",
+          66
+        ]
       ]
     }
   ],
-  "projects": [
+  "project_groups": [
     {
-      "repo": "VERIDIA",
-      "description": "Nuevo proyecto en Python, en desarrollo activo. 🚧",
-      "tag": "NEW // 2026"
+      "code": "CORE",
+      "title": "★ flagship",
+      "subtitle": "lo que más me enorgullece ahora mismo",
+      "projects": [
+        {
+          "repo": "VERIDIA",
+          "language": "Python",
+          "status": "private",
+          "tag": "AI // DETECTOR",
+          "description": "Detector de texto generado por IA, con evaluación y calibración automática cada mes."
+        },
+        {
+          "repo": "semalote",
+          "title": "SemaLote",
+          "language": "Dart",
+          "status": "private",
+          "tag": "FLUTTER // SUPABASE",
+          "description": "Semáforo de lotes por vencer para distribuidoras de alimentos: escanea, fotografía la fecha y avisa."
+        },
+        {
+          "repo": "bot-dns-controld",
+          "title": "Bot DNS ControlD",
+          "language": "TypeScript",
+          "status": "live",
+          "tag": "TELEGRAM // EDGE",
+          "description": "Bot de Telegram que gestiona perfiles DNS de forma automática. Supabase Edge Functions en producción."
+        },
+        {
+          "repo": "SORANE",
+          "language": "Python",
+          "status": "private",
+          "tag": "DESKTOP // VOICE",
+          "description": "Sorane (空音): asistente de escritorio para Windows con voz humanizada e IA."
+        }
+      ]
     },
     {
-      "repo": "SORANE",
-      "description": "Sorane: asistente de escritorio para Windows.",
-      "tag": "DESKTOP // AI"
+      "code": "LAB",
+      "title": "⚙ lab & tools",
+      "subtitle": "herramientas propias y experimentos",
+      "projects": [
+        {
+          "repo": "OMNICONVERT",
+          "language": "Python",
+          "status": "private",
+          "tag": "CLI // FILES",
+          "description": "Conversor universal de archivos. Un comando, cualquier formato."
+        },
+        {
+          "repo": "macdock",
+          "title": "MacDock",
+          "language": "C#",
+          "status": "private",
+          "tag": "WINDOWS // UI",
+          "description": "Mi propio escritorio estilo macOS para Windows: dock, Stage Manager y barra superior animados."
+        },
+        {
+          "repo": "cerebro",
+          "title": "Cerebro 3D",
+          "language": "JavaScript",
+          "status": "private",
+          "tag": "3D // SECOND BRAIN",
+          "description": "Mi segundo cerebro en 3D: notas, skills y agentes como una galaxia navegable con Three.js."
+        },
+        {
+          "repo": "gd-nivel-generador",
+          "title": "GD Level Gen",
+          "language": "Python",
+          "status": "private",
+          "tag": "GAMEDEV // HACK",
+          "description": "Genera niveles de Geometry Dash por código, decodificando el guardado del juego."
+        }
+      ]
     },
     {
-      "repo": "OMNICONVERT",
-      "description": "Conversor universal de archivos hecho en Python. Un comando, cualquier formato.",
-      "tag": "IN PROGRESS"
-    },
-    {
-      "repo": "PI_Equipo05",
-      "description": "Proyecto de Procesos de Innovación para Ingeniería I.",
-      "tag": "TEAM // UPCH"
+      "code": "UPCH",
+      "title": "🎓 university · UPCH",
+      "subtitle": "Ingeniería Informática, Universidad Peruana Cayetano Heredia",
+      "projects": [
+        {
+          "repo": "kayo",
+          "title": "Kayo",
+          "language": "Java",
+          "status": "private",
+          "tag": "WEB // STUDY",
+          "description": "Web para que el alumno lleve sus notas, calendario y tareas, y sepa qué estudiar."
+        },
+        {
+          "repo": "ChipGuard",
+          "language": "Java",
+          "status": "private",
+          "tag": "DISCRETE MATH",
+          "description": "Expone chips registrados con DNI ajeno modelándolos con funciones. App Java Swing animada."
+        },
+        {
+          "repo": "proyecto-final-bd-taller",
+          "title": "Taller de Bicis DB",
+          "language": "PLpgSQL",
+          "status": "private",
+          "tag": "POSTGRESQL",
+          "description": "Base de datos de un taller de bicicletas: modelo ER, 8 tablas, 26 consultas y vistas."
+        },
+        {
+          "repo": "PI_Equipo05",
+          "status": "public",
+          "tag": "TEAM // INNOVATION",
+          "description": "Procesos de Innovación: reducción de mermas en almacenes de alimentos (ODS 12.5)."
+        }
+      ]
     }
   ]
 }

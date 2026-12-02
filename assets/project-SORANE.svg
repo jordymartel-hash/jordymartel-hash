@@ -6,7 +6,7 @@
   .d{font-size:11.5px;fill:#8a9bb8}
   .f{font-size:11px;fill:#8a9bb8}
   .t{font-size:10px;font-weight:700;fill:#fcee0a;letter-spacing:1px}
-  .pill{font-size:9.5px;fill:#5d6b85}
+  .pill{font-size:9.5px;font-weight:700;letter-spacing:.5px;fill:#5d6b85}
   .scan{animation:scan 5s linear infinite}
   @keyframes scan{from{transform:translateX(-80px)}to{transform:translateX(560px)}}
 </style>
@@ -16,9 +16,9 @@
 <rect x=".5" y=".5" width="479" height="139" rx="10" fill="#070b14" stroke="#1a2742"/>
 <g clip-path="url(#cc)"><rect class="scan" x="0" y="0" width="80" height="2" fill="url(#sg)"/></g>
 <path d="M1 18V1H18M462 1H479V18M1 122V139H18M462 139H479V122" fill="none" stroke="#00f0ff" stroke-opacity=".6" stroke-width="1.5"/>
-<text x="22" y="26" class="idx">PROJECT_02</text>
+<text x="22" y="26" class="idx">CORE_04</text>
 <text x="22" y="46" class="n">SORANE</text>
-<rect x="408" y="14" width="52" height="18" rx="9" fill="none" stroke="#1a2742"/>
-<text x="434" y="27" class="pill" text-anchor="middle">Public</text>
-<text x="22" y="70" class="d">Sorane: asistente de escritorio para Windows.</text><text x="22" y="118" class="f">★ 0</text><text x="74" y="118" class="f">⑂ 0</text><text x="458" y="118" class="t" text-anchor="end">DESKTOP // AI</text>
+<rect x="403" y="14" width="57" height="18" rx="9" fill="none" stroke="#8a9bb8" stroke-opacity=".55"/>
+<text x="431" y="27" class="pill" fill="#8a9bb8" style="fill:#8a9bb8" text-anchor="middle">PRIVATE</text>
+<text x="22" y="70" class="d">Sorane (空音): asistente de escritorio para Windows con voz</text><text x="22" y="87" class="d">humanizada e IA.</text><circle cx="27" cy="114" r="5" fill="#3572A5"/><text x="38" y="118" class="f">Python</text><text x="458" y="118" class="t" text-anchor="end">DESKTOP // VOICE</text>
 </svg>
